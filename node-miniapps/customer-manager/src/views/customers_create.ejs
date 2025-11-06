@@ -1,0 +1,50 @@
+<div class="container-fluid">
+        
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Crea Nuovo Cliente</h2>
+        <a href="/customers" class="btn btn-secondary">⬅️ Torna all'Elenco</a>
+    </div>
+
+    <% if (err) { %>
+    <div class="alert alert-<%= type %> alert-dismissible fade show" role="alert">
+        <%= err %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <% } %>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form action="/customers/create" method="POST">
+
+                <div class="mb-3">
+                    <label for="first_name" class="form-label">Nome *</label>
+                    <input type="text" class="form-control" id="first_name" name="first_name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="last_name" class="form-label">Cognome *</label>
+                    <input type="text" class="form-control" id="last_name" name="last_name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email *</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Telefono *</label>
+                    <input type="text" class="form-control" id="phone" name="phone" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="vat_number" class="form-label">Partita IVA / Codice Fiscale</label>
+                    <input type="text" class="form-control" id="vat_number" name="vat_number">
+                </div>
+
+                <p class="form-text">* Campi obbligatori</p>
+                <button type="submit" class="btn btn-success mt-3">💾 Salva Cliente</button>
+            </form>
+        </div>
+    </div>
+    
+</div>

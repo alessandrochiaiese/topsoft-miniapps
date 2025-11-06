@@ -1,0 +1,108 @@
+# version: "3.9"
+
+services:
+  # Reverse proxy
+  traefik:
+    image: traefik:v3.1
+    command:
+      # HTTP Commands
+      - "--api.insecure=true"                # dashboard: http://localhost:8080
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+      # HTTPS Commands
+      # - "--entrypoints.websecure.address=:443"
+      # - "--certificatesresolvers.le.acme.httpchallenge=true"
+      # - "--certificatesresolvers.le.acme.httpchallenge.entrypoint=web"
+      # - "--certificatesresolvers.le.acme.email=tuo@email.com"
+      # - "--certificatesresolvers.le.acme.storage=/letsencrypt/acme.json"
+    ports:
+      - "80:80"
+      # - "443:443"
+      - "8080:8080" # dashboard
+    networks:
+      - backend
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/letsencrypt:/letsencrypt
+
+  # Database MySQL
+  # mysql:
+  #   image: mysql:8.3
+  #   restart: unless-stopped
+  #   # healthcheck:
+  #   #   test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #   #   interval: 5s
+  #   #   timeout: 5s
+  #   #   retries: 10
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: apppass
+  #     MYSQL_DATABASE: customer_manager
+  #     MYSQL_USER: appuser
+  #     MYSQL_PASSWORD: apppass
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+  #     - C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/init.sql:/docker-entrypoint-initdb.d/init.sql
+  #   networks:
+  #     - backend
+  #   labels:
+  #     - "traefik.enable=false"
+
+  # PHP + Apache project
+  # phpapp:
+  #   build: C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/php-miniapps/customer-manager
+  #   container_name: phpcustomermanager
+  #   depends_on:
+  #     mysql #:
+  #   #     condition: service_healthy
+  #   # healthcheck:
+  #   #   test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #   #   interval: 5s
+  #   #   timeout: 5s
+  #   #   retries: 10
+  #   environment:
+  #     - MYSQL_HOST=mysql
+  #     - MYSQL_USER=appuser
+  #     - MYSQL_PASSWORD=apppass
+  #     - MYSQL_DATABASE=customer_manager
+  #   volumes:
+  #     - C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/php-miniapps/customer-manager:/var/www/html
+  #   labels:
+  #     - "traefik.enable=true"
+  #     #- "traefik.http.routers.phpcustomermanager.rule=Host(`php.{DOMAIN}`)"
+  #     - "traefik.http.routers.phpcustomermanager.rule=Host(`localhost`)"
+  #     # - "traefik.http.routers.phpcustomermanager.entrypoints=websecure"
+  #     # - "traefik.http.routers.phpcustomermanager.tls.certresolver=le"
+  #     - "traefik.http.services.phpcustomermanager.loadbalancer.server.port=80"
+  #   networks:
+  #     - backend
+
+  # Node.js project
+  nodeapp:
+    build: C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/node-miniapps/customer-manager
+    container_name: nodecustomermanager
+    # depends_on:
+    #   - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=appuser #root
+      - MYSQL_PASSWORD=apppass
+      - MYSQL_DATABASE=customer-manager
+    # volumes:
+    #   - C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/node-miniapps/customer-manager:/usr/src/app
+    #   - /usr/src/app/node_modules
+    labels:
+      - "traefik.enable=true"
+      # - "traefik.http.routers.nodecustomermanager.rule=Host(`node.{DOMAIN}`)"
+      - "traefik.http.routers.nodecustomermanager.rule=Host(`{DOMAIN}`)"
+      # - "traefik.http.routers.nodecustomermanager.entrypoints=websecure"
+      # - "traefik.http.routers.nodecustomermanager.tls.certresolver=le"
+      - "traefik.http.services.nodecustomermanager.loadbalancer.server.port=3000"
+    networks:
+      - backend
+
+volumes:
+  mysql_data:
+
+networks:
+  backend:
+    driver: bridge

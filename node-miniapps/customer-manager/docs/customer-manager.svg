@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg viewBox="202 114 633 325" width="431px" height="211px" xmlns="http://www.w3.org/2000/svg" version="1.1">
+   <line x1="307" y1="300" x2="317" y2="300" style="stroke:#0b0;stroke-width:1;"/>
+   <line x1="527" y1="159" x2="537" y2="159" style="stroke:#0b0;stroke-width:1;"/>
+   <line x1="317" y1="300" x2="527" y2="159" style="stroke:#0b0;stroke-width:1;"/>
+   <line x1="314.5" y1="300" x2="310.96446609407" y2="303.53553390593" style="stroke:#0b0;stroke-width:2;"/>
+   <line x1="314.5" y1="300" x2="310.96446609407" y2="296.46446609407" style="stroke:#0b0;stroke-width:2;"/>
+   <line x1="532" y1="159" x2="528.46446609407" y2="162.53553390593" style="stroke:#0b0;stroke-width:2;"/>
+   <line x1="532" y1="159" x2="528.46446609407" y2="155.46446609407" style="stroke:#0b0;stroke-width:2;"/>
+   <rect width="90" height="20" x="217" y="130" style="fill:#007;stroke:black;"/>
+   <text width="90" height="20" x="222" y="144" style="fill:#fff;" font-family="Arial" font-size="16px"> customer</text>
+   <rect width="90" height="20" x="217" y="150" style="fill:#aea;stroke:black;"/>
+   <text width="90" height="20" x="222" y="164" style="fill:black;" font-family="Arial" font-size="16px">id</text>
+   <rect width="90" height="20" x="217" y="170" style="fill:none;stroke:black;"/>
+   <text width="90" height="20" x="222" y="184" style="fill:black;" font-family="Arial" font-size="16px">first_name</text>
+   <rect width="90" height="20" x="217" y="190" style="fill:none;stroke:black;"/>
+   <text width="90" height="20" x="222" y="204" style="fill:black;" font-family="Arial" font-size="16px">last_name</text>
+   <rect width="90" height="20" x="217" y="210" style="fill:none;stroke:black;"/>
+   <text width="90" height="20" x="222" y="224" style="fill:black;" font-family="Arial" font-size="16px">email</text>
+   <rect width="90" height="20" x="217" y="230" style="fill:none;stroke:black;"/>
+   <text width="90" height="20" x="222" y="244" style="fill:black;" font-family="Arial" font-size="16px">phone</text>
+   <rect width="90" height="20" x="217" y="250" style="fill:none;stroke:black;"/>
+   <text width="90" height="20" x="222" y="264" style="fill:black;" font-family="Arial" font-size="16px">vat_number</text>
+   <rect width="90" height="20" x="217" y="270" style="fill:none;stroke:black;"/>
+   <text width="90" height="20" x="222" y="284" style="fill:black;" font-family="Arial" font-size="16px">created_at</text>
+   <rect width="90" height="20" x="217" y="290" style="fill:none;stroke:black;"/>
+   <text width="90" height="20" x="222" y="304" style="fill:black;" font-family="Arial" font-size="16px">created_by</text>
+   <rect width="81" height="20" x="537" y="129" style="fill:#007;stroke:black;"/>
+   <text width="81" height="20" x="542" y="143" style="fill:#fff;" font-family="Arial" font-size="16px"> user</text>
+   <rect width="81" height="20" x="537" y="149" style="fill:#aea;stroke:black;"/>
+   <text width="81" height="20" x="542" y="163" style="fill:black;" font-family="Arial" font-size="16px">id</text>
+   <rect width="81" height="20" x="537" y="169" style="fill:none;stroke:black;"/>
+   <text width="81" height="20" x="542" y="183" style="fill:black;" font-family="Arial" font-size="16px">username</text>
+   <rect width="81" height="20" x="537" y="189" style="fill:none;stroke:black;"/>
+   <text width="81" height="20" x="542" y="203" style="fill:black;" font-family="Arial" font-size="16px">first_name</text>
+   <rect width="81" height="20" x="537" y="209" style="fill:none;stroke:black;"/>
+   <text width="81" height="20" x="542" y="223" style="fill:black;" font-family="Arial" font-size="16px">last_name</text>
+   <rect width="81" height="20" x="537" y="229" style="fill:none;stroke:black;"/>
+   <text width="81" height="20" x="542" y="243" style="fill:black;" font-family="Arial" font-size="16px">password</text>
+   <rect width="81" height="20" x="537" y="249" style="fill:none;stroke:black;"/>
+   <text width="81" height="20" x="542" y="263" style="fill:black;" font-family="Arial" font-size="16px">email</text>
+   <rect width="81" height="20" x="537" y="269" style="fill:none;stroke:black;"/>
+   <text width="81" height="20" x="542" y="283" style="fill:black;" font-family="Arial" font-size="16px">phone</text>
+   <rect width="81" height="20" x="537" y="289" style="fill:none;stroke:black;"/>
+   <text width="81" height="20" x="542" y="303" style="fill:black;" font-family="Arial" font-size="16px">created_at</text>
+</svg>

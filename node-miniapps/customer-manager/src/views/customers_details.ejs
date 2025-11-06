@@ -1,0 +1,55 @@
+<div class="container-fluid">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Dettagli Cliente</h2>
+        <a href="/customers" class="btn btn-secondary">⬅️ Torna all'Elenco</a>
+    </div>
+
+    <% if (err) { %>
+        <div class="alert alert-<%= type %> alert-dismissible fade show" role="alert">
+            <%= err %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% } %>
+
+    <% if (customer) { %>
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Dati anagrafici: <%= customer.first_name %> <%= customer.last_name %></h4>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6"><strong>ID Cliente:</strong></div>
+                    <div class="col-md-6"><%= customer.id %></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6"><strong>Email:</strong></div>
+                    <div class="col-md-6"><%= customer.email %></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6"><strong>Telefono:</strong></div>
+                    <div class="col-md-6"><%= customer.phone %></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6"><strong>Partita IVA/Codice Fiscale:</strong></div>
+                    <div class="col-md-6"><%= customer.vat_number || 'N/A' %></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6"><strong>Data Creazione:</strong></div>
+                    <div class="col-md-6"><%= customer.created_at %></div> 
+                </div>
+
+                <div class="mt-4">
+                    <a href="/customers/<%= customer.id %>/edit" class="btn btn-warning">✏️ Modifica Cliente</a>
+                    <a href="/customers/<%= customer.id %>/delete" class="btn btn-danger" 
+                        onclick="return confirm('Sei sicuro di voler eliminare questo cliente?');">🗑️ Elimina Cliente</a>
+                </div>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="alert alert-danger" role="alert">
+            Cliente non trovato.
+        </div>
+    <% } %>
+
+</div>
