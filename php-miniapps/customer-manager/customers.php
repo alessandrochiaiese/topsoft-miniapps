@@ -1,7 +1,7 @@
 <?php
-$servername = "mysql"; //"localhost";
-$username = "appuser"; //"root";
-$password = "apppass";
+$servername = "localhost"; //"mysql"; //
+$username = "root"; //"appuser"; //
+$password = ""; //"apppass";
 $database = "customer_manager";
 $conn = mysqli_connect($servername, $username, $password, $database);
 if (!$conn) die("Connessione fallita: " . mysqli_connect_error());

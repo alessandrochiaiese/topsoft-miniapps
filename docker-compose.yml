@@ -87,9 +87,9 @@ services:
       - MYSQL_USER=appuser #root
       - MYSQL_PASSWORD=apppass
       - MYSQL_DATABASE=customer-manager
-    # volumes:
-    #   - C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/node-miniapps/customer-manager:/usr/src/app
-    #   - /usr/src/app/node_modules
+    volumes:
+      - C:/Users/Windows/Desktop/alexander/laboors/topsoft-miniapps/node-miniapps/customer-manager:/usr/src/app
+      - /usr/src/app/node_modules
     labels:
       - "traefik.enable=true"
       # - "traefik.http.routers.nodecustomermanager.rule=Host(`node.{DOMAIN}`)"

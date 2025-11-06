@@ -23,9 +23,9 @@
           // Submit these to a database
 
           // Connecting to the Database
-          $servername = "mysql"; //"localhost";
-          $username = "appuser"; //"root";
-          $password = "apppass";
+          $servername = "localhost"; //"mysql"; //
+          $username = "root"; //"appuser"; //
+          $password = ""; //"apppass";
           $database = "customer_manager";
           // Create a connection
           $conn = mysqli_connect($servername, $username, $password,$database);
