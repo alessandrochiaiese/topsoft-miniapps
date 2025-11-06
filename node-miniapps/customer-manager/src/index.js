@@ -2,8 +2,6 @@ const express = require("express");
 const expressLayouts = require('express-ejs-layouts')
 const session = require("express-session");
 const cors = require('cors');
-const sqlite3 = require("sqlite3");
-const bcrypt = require("bcrypt");
 const path = require("path");
 
 const app = express();
@@ -15,8 +13,8 @@ app.use(express.json());
 app.use(
   session({
     secret: "gdsnA234b-%frF765gjse!rDhbg-jb784aloGF3i-fkv?wnHKbga332t8",
-    resave: true,
-    saveUninitialized: true,
+    resave: false,
+    saveUninitialized: false,
   })
 );                                                // To manage Session
 app.use(expressLayouts);                          // Set Templating Engine
@@ -39,6 +37,12 @@ app.get('/', (req, res) => {
   res.redirect('login');
 });
 
+
+app.get("/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.redirect("/login");
+  });
+});
 
 const port = 3000;
 app.listen(port, () => {

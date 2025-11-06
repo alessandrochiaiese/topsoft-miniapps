@@ -3,6 +3,7 @@ const router = express.Router();
 const bcrypt = require("bcrypt");
 const { connect, getCustomers } = require("../db/connector.js");
 
+
 // --- REGISTER ---
 router.get("/register", (req, res) => {
   res.render("register", { message: null });
@@ -113,5 +114,7 @@ router.post("/change-password", async (req, res) => {
     res.render("change-password", { message: err.message });
   }
 });
+
+
 
 module.exports = router;
